@@ -7,7 +7,8 @@
  * Authentication:
  * - Browser users: Login with password → receive session token
  * - Session token stored in localStorage and sent as X-Admin-Session header
- * - Optional: X-Admin-API-Key for programmatic access
+ * - X-Admin-API-Key is for scripts only. The browser never sends it: a NEXT_PUBLIC_ value is
+ *   inlined into the JavaScript every visitor downloads, so the key would be public.
  */
 
 import type {
@@ -33,7 +34,6 @@ export * from "./types";
 // =============================================================================
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
-const ADMIN_API_KEY = process.env.NEXT_PUBLIC_ADMIN_API_KEY || "";
 const ADMIN_TIMEOUT_MS = 120_000; // 120 seconds (metadata enrichment can be slow)
 
 // Storage key for session token
@@ -81,11 +81,6 @@ function getAdminHeaders(additionalHeaders: Record<string, string> = {}): Header
   const sessionToken = getSessionToken();
   if (sessionToken) {
     headers["X-Admin-Session"] = sessionToken;
-  }
-  
-  // Also include API key if configured (programmatic access)
-  if (ADMIN_API_KEY) {
-    headers["X-Admin-API-Key"] = ADMIN_API_KEY;
   }
   
   return headers;
