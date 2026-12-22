@@ -3,53 +3,24 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { publicOrigin, safeNextPath } from "./site-url.ts";
 
-const headers = (h: Record<string, string>) => ({
-  get: (name: string) => h[name.toLowerCase()] ?? null,
-});
-
-test("SITE_URL wins over headers and the request URL", () => {
-  const origin = publicOrigin(
-    "http://localhost:8080/auth/callback",
-    headers({ "x-forwarded-host": "other.example", "x-forwarded-proto": "https" }),
-    "https://assistant.example.org/some/path",
-  );
+test("SITE_URL gives the public origin, whatever the request URL says", () => {
+  const origin = publicOrigin("http://localhost:8080/auth/callback", "https://assistant.example.org/some/path");
   assert.equal(origin, "https://assistant.example.org");
 });
 
 test("an invalid SITE_URL is ignored", () => {
   for (const bad of ["not a url", "javascript:alert(1)", "ftp://x.example", ""]) {
-    const origin = publicOrigin("http://localhost:8080/x", headers({}), bad);
-    assert.equal(origin, "http://localhost:8080");
+    assert.equal(publicOrigin("http://localhost:8080/x", bad), "http://localhost:8080", bad);
   }
 });
 
-test("behind a proxy, the forwarded host and protocol give the public origin", () => {
-  const origin = publicOrigin(
-    "http://localhost:8080/auth/callback",
-    headers({ "x-forwarded-host": "frontend-production.up.railway.app", "x-forwarded-proto": "https" }),
-    undefined,
-  );
-  assert.equal(origin, "https://frontend-production.up.railway.app");
+test("without SITE_URL, the request URL is used (local development)", () => {
+  assert.equal(publicOrigin("http://localhost:3000/auth/callback?code=1", undefined), "http://localhost:3000");
 });
 
-test("only the first of several forwarded values is used, and an unknown protocol becomes https", () => {
-  const origin = publicOrigin(
-    "http://localhost:8080/x",
-    headers({ "x-forwarded-host": "a.example, b.example", "x-forwarded-proto": "gopher" }),
-    undefined,
-  );
-  assert.equal(origin, "https://a.example");
-});
-
-test("a malformed forwarded host is rejected", () => {
-  for (const host of ["evil.example/path", "user@evil.example", "evil.example:99999999", "<script>"]) {
-    const origin = publicOrigin("http://localhost:3000/x", headers({ "x-forwarded-host": host }), undefined);
-    assert.equal(origin, "http://localhost:3000", host);
-  }
-});
-
-test("without a setting or headers, the request URL is used (local development)", () => {
-  assert.equal(publicOrigin("http://localhost:3000/auth/callback?code=1", headers({}), undefined), "http://localhost:3000");
+test("publicOrigin takes no input from request headers, so X-Forwarded-Host cannot steer it", () => {
+  // The function has no headers parameter: a caller-supplied host can never reach the redirect.
+  assert.equal(publicOrigin.length, 1);
 });
 
 test("safeNextPath keeps same-site paths", () => {

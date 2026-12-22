@@ -38,8 +38,32 @@ def test_named_origins_are_cleaned_and_deduplicated():
 
 
 @pytest.mark.parametrize(
+    ("setting", "expected"),
+    [
+        ("https://Assistant.Example.org", "https://assistant.example.org"),
+        ("HTTPS://assistant.example.org", "https://assistant.example.org"),
+        ("https://assistant.example.org:443", "https://assistant.example.org"),
+        ("http://localhost:80", "http://localhost"),
+        ("http://localhost:3000", "http://localhost:3000"),
+        ("https://assistant.example.org:8443", "https://assistant.example.org:8443"),
+        ("http://[::1]:3000", "http://[::1]:3000"),
+    ],
+)
+def test_origins_are_written_as_a_browser_sends_them(setting, expected):
+    assert parse_origins(setting) == [expected]
+
+
+def test_a_mixed_case_entry_still_admits_the_browsers_origin():
+    client = _client("https://Frontend-Production.up.railway.app:443")
+    response = client.get("/ping", headers={"Origin": "https://frontend-production.up.railway.app"})
+    assert response.headers["access-control-allow-origin"] == "https://frontend-production.up.railway.app"
+
+
+@pytest.mark.parametrize(
     "setting",
     [
+        "https://user@assistant.example.org",  # userinfo is never part of an origin
+        "https://assistant.example.org:99999",  # port out of range
         "assistant.example.org",            # no scheme
         "ftp://assistant.example.org",      # wrong scheme
         "https://assistant.example.org/app",  # a path is not an origin

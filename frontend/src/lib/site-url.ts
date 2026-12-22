@@ -3,15 +3,15 @@
  *
  * Behind a hosting proxy (Railway, any container platform), `request.url` can carry the
  * container's internal address instead of the one the user typed. Redirects built from it
- * would send users to an address they cannot reach, so the public origin comes from, in order:
- *   1. the SITE_URL setting (server-only, read at runtime), when it is a valid http(s) URL;
- *   2. the proxy's X-Forwarded-Host and X-Forwarded-Proto headers;
- *   3. the request's own URL (local development).
+ * would send users to an address they cannot reach, so the public origin comes from the
+ * SITE_URL setting (server-only, read at runtime) when it is a valid http(s) URL, and from
+ * the request's own URL otherwise (local development).
+ *
+ * X-Forwarded-Host is deliberately not used: a client can send it, and an edge that passes
+ * it through would let a caller choose the host the sign-in redirect goes to.
  *
  * Kept free of Next.js imports so it can be tested with `node --test`.
  */
-
-type HeaderReader = { get(name: string): string | null };
 
 function originOf(value: string | undefined | null): string | null {
   if (!value) return null;
@@ -24,31 +24,11 @@ function originOf(value: string | undefined | null): string | null {
   }
 }
 
-/** First value of a possibly comma-separated forwarded header, trimmed. */
-function firstForwarded(value: string | null): string | null {
-  if (!value) return null;
-  const first = value.split(",")[0]?.trim();
-  return first ? first : null;
-}
-
-const HOST_PATTERN = /^[A-Za-z0-9.-]+(:\d{1,5})?$/;
-
 export function publicOrigin(
   requestUrl: string,
-  headers: HeaderReader,
   siteUrl: string | undefined = process.env.SITE_URL,
 ): string {
-  const configured = originOf(siteUrl);
-  if (configured) return configured;
-
-  const host = firstForwarded(headers.get("x-forwarded-host"));
-  if (host && HOST_PATTERN.test(host)) {
-    const proto = firstForwarded(headers.get("x-forwarded-proto"));
-    const scheme = proto === "http" || proto === "https" ? proto : "https";
-    return `${scheme}://${host}`;
-  }
-
-  return new URL(requestUrl).origin;
+  return originOf(siteUrl) ?? new URL(requestUrl).origin;
 }
 
 /**

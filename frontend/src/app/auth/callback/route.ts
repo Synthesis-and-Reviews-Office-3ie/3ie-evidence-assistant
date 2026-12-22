@@ -7,7 +7,7 @@ import { publicOrigin, safeNextPath } from "@/lib/site-url";
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   // Behind a proxy request.url can hold the container's internal address; see lib/site-url.ts.
-  const origin = publicOrigin(request.url, request.headers);
+  const origin = publicOrigin(request.url);
   const code = searchParams.get("code");
   const next = safeNextPath(searchParams.get("next"));
 

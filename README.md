@@ -231,15 +231,21 @@ set them before the first deploy and redeploy after changing them. Never put a s
 | `NEXT_PUBLIC_API_URL` | The API's public address |
 | `NEXT_PUBLIC_SUPABASE_URL` | The Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | The Supabase anon (public) key |
-| `SITE_URL` | The frontend's own public address, used for the sign-in redirect (`frontend/src/lib/site-url.ts`) |
+| `SITE_URL` | **Required.** The frontend's own public address, used for the sign-in redirect (`frontend/src/lib/site-url.ts`). Without it the redirect uses the container's address. Forwarded headers are not trusted for this |
 
 On the API service, set `CORS_ALLOWED_ORIGINS` to the frontend's address, plus
 `http://localhost:3000` if you develop against the deployed API. Without it the API accepts
 browser requests from any origin and logs a warning at start-up. In Supabase Auth, add the
 frontend's address to the site URL and redirect URLs.
 
-The admin pages sign in with the admin password. `ADMIN_API_KEY` is for scripts only, and
-the frontend no longer reads `NEXT_PUBLIC_ADMIN_API_KEY`.
+The admin pages sign in with the admin password, so `ADMIN_PASSWORD` must be set on the API
+service: without it, admin login answers 503. `ADMIN_API_KEY` is for scripts only, and the
+frontend no longer reads `NEXT_PUBLIC_ADMIN_API_KEY`. When this ships, delete
+`NEXT_PUBLIC_ADMIN_API_KEY` from every frontend host and set a new `ADMIN_API_KEY` on the API,
+because earlier builds carried the old value in their JavaScript.
+
+Admin sessions are kept in the API process's memory, so a redeploy or restart signs admins out
+and they log in again. Running more than one API replica would need shared session storage.
 
 Frontend checks: `npm run lint`, `npm run build` and `npm run test:unit` (Node 24).
 
