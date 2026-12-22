@@ -37,7 +37,7 @@ A separate extraction pipeline reads the results tables in each study and pulls 
 
 | Area | State |
 | ---- | ----- |
-| Deployment | Frontend on Vercel, API on Railway, PDF processing on Modal. Last commit: April 2026 |
+| Deployment | Frontend on Vercel, moving to Railway beside the API (see [Deploying the frontend on Railway](#deploying-the-frontend-on-railway)). API on Railway, PDF processing on Modal |
 | RAG answers | Working. Faithfulness 66.5% on a 5-query baseline from January 2026. Target 70%+ |
 | Extraction pipeline | 12,366 rows from 1,115 results tables in 86 studies. **Accuracy is self-measured** (no human ground truth yet) |
 | Evaluation | A human-keyed harness from the TVET parser bake-off is being ported. See the TVET Transfer section of the [Roadmap](docs/ROADMAP.md) |
@@ -208,6 +208,46 @@ python -m modal deploy infrastructure/modal_mineru.py
 
 Use `python -m modal`, not the `modal` executable, which exits silently on some Windows set-ups. The Modal
 workspace that owns the deployed app is `lsempe77`. Activate that profile before deploying.
+
+### Deploying the frontend on Railway
+
+The frontend runs as a second service, `frontend`, in the Railway project that runs the API.
+Nothing in it depends on Vercel. In the service's settings:
+
+| Setting | Value |
+| --- | --- |
+| Source | This repository, branch `main` |
+| Root directory | `/frontend` |
+| Watch paths | `/frontend/**`, so API changes do not rebuild the frontend |
+| Start command | `npm run start:railway` (binds to `0.0.0.0` and Railway's `PORT`) |
+| Health check path | `/` |
+
+Variables on the `frontend` service. The `NEXT_PUBLIC_` values are written into the build, so
+set them before the first deploy and redeploy after changing them. Never put a secret in a
+`NEXT_PUBLIC_` variable: every visitor's browser receives it.
+
+| Variable | Value |
+| --- | --- |
+| `NEXT_PUBLIC_API_URL` | The API's public address |
+| `NEXT_PUBLIC_SUPABASE_URL` | The Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | The Supabase anon (public) key |
+| `SITE_URL` | **Required.** The frontend's own public address, used for the sign-in redirect (`frontend/src/lib/site-url.ts`). Without it the redirect uses the container's address. Forwarded headers are not trusted for this |
+
+On the API service, set `CORS_ALLOWED_ORIGINS` to the frontend's address, plus
+`http://localhost:3000` if you develop against the deployed API. Without it the API accepts
+browser requests from any origin and logs a warning at start-up. In Supabase Auth, add the
+frontend's address to the site URL and redirect URLs.
+
+The admin pages sign in with the admin password, so `ADMIN_PASSWORD` must be set on the API
+service: without it, admin login answers 503. `ADMIN_API_KEY` is for scripts only, and the
+frontend no longer reads `NEXT_PUBLIC_ADMIN_API_KEY`. When this ships, delete
+`NEXT_PUBLIC_ADMIN_API_KEY` from every frontend host and set a new `ADMIN_API_KEY` on the API,
+because earlier builds carried the old value in their JavaScript.
+
+Admin sessions are kept in the API process's memory, so a redeploy or restart signs admins out
+and they log in again. Running more than one API replica would need shared session storage.
+
+Frontend checks: `npm run lint`, `npm run build` and `npm run test:unit` (Node 24).
 
 ---
 

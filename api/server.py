@@ -13,6 +13,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from api.cors import cors_options
 from api.vector_status import warm_up_vector_store
 from api.routes import admin_router, api_router, chat_router, health_router, router
 from api.routes.rags import router as rags_router
@@ -95,14 +96,11 @@ app = FastAPI(
     redoc_url="/redoc",
 )
 
-# Add CORS middleware
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],  # Configure for production
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+# CORS: the allowed browser origins come from CORS_ALLOWED_ORIGINS (see api/cors.py)
+_cors = cors_options(settings.cors_allowed_origins)
+app.add_middleware(CORSMiddleware, **_cors)
+if _cors["allow_origins"] == ["*"]:
+    logger.warning("CORS_ALLOWED_ORIGINS is not set: the API accepts browser requests from any origin")
 
 
 # Request timeout middleware

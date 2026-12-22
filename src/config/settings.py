@@ -60,6 +60,14 @@ class Settings(BaseSettings):
     anthropic_api_key: str = Field(default="", description="Anthropic API key for Claude (fallback)")
     admin_api_key: str = Field(default="", description="Admin API key for programmatic /admin access")
     admin_password: str = Field(default="", description="Admin password for browser login to /admin")
+    cors_allowed_origins: str = Field(
+        default="*",
+        description=(
+            "Comma-separated browser origins allowed to call the API, for example "
+            "https://assistant.example.org,http://localhost:3000. '*' allows any origin, "
+            "without credentials."
+        ),
+    )
     openai_api_key: str = Field(default="", description="OpenAI API key (fallback)")
     cohere_api_key: str = Field(default="", description="Cohere API key for embeddings/rerank")
     
