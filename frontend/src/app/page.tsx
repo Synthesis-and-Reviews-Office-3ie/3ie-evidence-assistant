@@ -40,7 +40,7 @@ export default function LandingPage() {
       <header className="border-b bg-card">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
-            <h1 className="text-2xl font-bold">3ie Evidence Assistant</h1>
+            <h1 className="text-2xl font-bold">3ie Ask</h1>
             <div className="flex items-center gap-4">
               <Link href="/auth">
                 <Button variant="outline">Sign In</Button>

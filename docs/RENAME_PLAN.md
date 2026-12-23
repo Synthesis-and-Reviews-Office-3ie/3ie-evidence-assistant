@@ -1,5 +1,10 @@
 # Rename plan: DevChat → 3ie Evidence Assistant
 
+> **Update, 23 December 2026: users now see "3ie Ask".** Only the visible name changes: the README, the
+> documentation site and the app's screens. The repository, packages, code identifiers, bucket and Modal
+> app keep the `evidence-assistant` names below. The assistant's own prompts also keep the earlier name,
+> because changing them would change what the evaluations measured. Do that in the rebuild.
+
 **Status (7 November 2026):** steps 1, 2, 5 and 7 done; step 3 dropped; 4, 6 (domain) and 8–9 open.
 **Scope agreed:** everything, including infrastructure
 

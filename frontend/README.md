@@ -1,6 +1,6 @@
-# 3ie Evidence Assistant Frontend
+# 3ie Ask frontend
 
-Next.js 15 application for the 3ie Evidence Assistant research workbench.
+Next.js 15 application for the 3ie Ask research workbench.
 
 ## Quick Start
 
@@ -29,7 +29,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
 
 ## Deployment
 
-Deployed on Vercel: https://3ie-evidence-assistant.vercel.app/
+Not deployed. The app has been paused since 22 December 2026, while it is rebuilt.
 
 ## Stack
 

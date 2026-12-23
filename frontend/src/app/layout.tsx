@@ -25,7 +25,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "3ie Evidence Assistant",
+  title: "3ie Ask",
   description: "Ask questions of development evidence and check every answer against its sources.",
 };
 
