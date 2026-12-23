@@ -1,5 +1,9 @@
 # Supabase consolidation plan
 
+> **History since 23 December 2026. Do not work from this file.** This prototype is paused, and
+> 3ie Ask will open on 3ie Loop's own question answering. Current plans are kept in 3ie's
+> internal roadmap.
+
 **Decision (7 November 2026):** stay with Supabase and make it the single data layer. Qdrant is removed.
 Moving files from Cloudflare R2 to Supabase Storage is optional and decided after Phase 5.
 

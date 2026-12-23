@@ -1,5 +1,9 @@
 # RAG pipeline plan: what to copy, what to improve
 
+> **History since 23 December 2026. Do not work from this file.** This prototype is paused, and
+> 3ie Ask will open on 3ie Loop's own question answering. Current plans are kept in 3ie's
+> internal roadmap.
+
 **Date:** 7 November 2026
 **Status:** direction agreed on 7 November 2026: **replace** the Nouswise-hosted DevChat and become the
 state-of-the-art evidence RAG for international development
