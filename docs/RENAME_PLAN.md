@@ -30,6 +30,8 @@ it. Steps that touch production run in the order below, so the live app keeps wo
 
 ## 1. Names
 
+*The November 2026 rename. For the display name, "3ie Ask" has since replaced "3ie Evidence Assistant".*
+
 | Kind | Old | New |
 | ---- | --- | --- |
 | Display name | DevChat | 3ie Evidence Assistant |

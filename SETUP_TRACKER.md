@@ -1,4 +1,8 @@
-# 3ie Evidence Assistant - Setup & Status Tracker
+# 3ie Ask - Setup & Status Tracker
+
+> **Historical since 22 December 2026.** The app (formerly the 3ie Evidence Assistant) is paused while it
+> is rebuilt. Its frontend, API and database described below are no longer online, so read this page as a
+> record of November 2026, not as the current state.
 
 **Last Updated:** November 7, 2026
 
@@ -488,8 +492,7 @@ LANGFUSE_* (host, public/secret key)
 
 | Resource | URL |
 | -------- | --- |
-| Production | <https://3ie-evidence-assistant.vercel.app/> |
-| API Health | <https://3iechat.up.railway.app/health> |
+| Production | None while the app is paused |
 | Modal App | <https://modal.com/apps/3ieimpact/main/deployed/evidence-assistant-mineru> |
 | Langfuse | <https://cloud.langfuse.com/> |
 | Supabase | <https://supabase.com/dashboard> |

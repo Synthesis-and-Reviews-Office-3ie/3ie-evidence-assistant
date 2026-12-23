@@ -1,6 +1,6 @@
 # Core Library (src/)
 
-The `src/` package contains the core Python libraries for 3ie Evidence Assistant.
+The `src/` package contains the core Python libraries for 3ie Ask.
 
 ## Agents
 

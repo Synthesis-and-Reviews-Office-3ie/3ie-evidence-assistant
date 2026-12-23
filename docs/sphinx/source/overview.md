@@ -14,14 +14,19 @@
 
 ## Core Components
 
+```{note}
+The app has been paused since 22 December 2026, while it is rebuilt. This section describes the version
+that ran until then.
+```
+
 ### Frontend (Next.js)
-- React-based UI deployed on Vercel
+- React-based UI, which ran on Vercel
 - Chat interface with evidence panel
 - Document management and upload
 - Project settings and admin panel
 
 ### Backend (FastAPI)
-- REST API deployed on Railway
+- REST API, which ran on Railway
 - Authentication via Supabase JWT
 - Chat endpoint with streaming responses
 - **Extraction API** - Quantitative evidence endpoints
