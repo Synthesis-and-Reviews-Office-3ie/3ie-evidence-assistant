@@ -4,16 +4,16 @@
   <img src="https://img.shields.io/badge/Python-3.12-3776ab?style=for-the-badge&logo=python" alt="Python 3.12">
 </p>
 
-<h1 align="center">3ie Evidence Assistant</h1>
+<h1 align="center">3ie Ask</h1>
 
 <p align="center">
   <strong>Citation-grounded question answering and effect-size extraction for impact evaluation literature</strong><br>
-  <sub>Formerly <em>DevChat</em>. The rename is in progress, see <a href="docs/RENAME_PLAN.md">docs/RENAME_PLAN.md</a>.</sub>
+  <sub>Formerly the <em>3ie Evidence Assistant</em>, and before that <em>DevChat</em>. The code and this repository keep the earlier name, see <a href="docs/RENAME_PLAN.md">docs/RENAME_PLAN.md</a>.</sub>
 </p>
 
 <p align="center">
-  <a href="https://3ie-evidence-assistant.vercel.app/">Live app</a> •
-  <a href="#status-november-2026">Status</a> •
+  <a href="https://3ie.app">3ie.app</a> •
+  <a href="#status-december-2026">Status</a> •
   <a href="#features">Features</a> •
   <a href="#architecture">Architecture</a> •
   <a href="#quick-start">Quick start</a> •
@@ -24,7 +24,10 @@
 
 ## What it is
 
-The 3ie Evidence Assistant is a multi-tenant retrieval-augmented generation (RAG) platform for researchers and
+3ie Ask is one of three connected apps introduced at [3ie.app](https://3ie.app). 3ie Assay will test AI
+tools, 3ie Loop runs a systematic review, and 3ie Ask answers questions from its studies.
+
+It is a multi-tenant retrieval-augmented generation (RAG) platform for researchers and
 evidence synthesis teams. Users upload study PDFs into their own projects and ask questions across them. Answers
 cite the source passage, and each citation opens the PDF at the right page.
 
@@ -33,18 +36,19 @@ A separate extraction pipeline reads the results tables in each study and pulls 
 
 ---
 
-## Status (November 2026)
+## Status (December 2026)
 
 | Area | State |
 | ---- | ----- |
-| Deployment | Frontend on Vercel, moving to Railway beside the API (see [Deploying the frontend on Railway](#deploying-the-frontend-on-railway)). API on Railway, PDF processing on Modal |
+| Deployment | **Paused since 22 December 2026.** The app is not online while it is rebuilt to share 3ie Loop's login and evidence store |
 | RAG answers | Working. Faithfulness 66.5% on a 5-query baseline from January 2026. Target 70%+ |
-| Extraction pipeline | 12,366 rows from 1,115 results tables in 86 studies. **Accuracy is self-measured** (no human ground truth yet) |
+| Extraction pipeline | 12,366 rows from 1,115 results tables in 86 studies. All 854 values in a hand-typed key from 43 studies are matched, after seven typing errors in the key were corrected against the papers ([details](docs/NORMALISATION.md)) |
 | Evaluation | A human-keyed harness from the TVET parser bake-off is being ported. See the TVET Transfer section of the [Roadmap](docs/ROADMAP.md) |
 | Models | Defaults are 2024-era (`gpt-4o-mini`, `gpt-4o`, Cohere `rerank-v3.5`). Upgrade plan in [Roadmap: SOTA Upgrade](docs/ROADMAP.md#-sota-upgrade-november-2026) |
 
-> **Honest disclosure:** extraction accuracy has not been validated against human coding. There are no regression
-> tests and no systematic prompt methodology yet. The roadmap's
+> **Honest disclosure:** the extraction reader was developed on the same 43 studies, so its match with the
+> hand-typed key is not an independent test. That test is still to be done. There is no systematic prompt
+> methodology yet. The roadmap's
 > [Critical Gaps](docs/ROADMAP.md#-critical-gaps-must-fix-before-any-other-improvement) section lists what is
 > missing and the TVET Transfer section lists how it will be closed.
 

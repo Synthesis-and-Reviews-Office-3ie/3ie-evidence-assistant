@@ -1,4 +1,6 @@
-# 3ie Evidence Assistant Documentation
+# 3ie Ask documentation
+
+*Formerly the 3ie Evidence Assistant.*
 
 **RAG-powered research workbench for academic literature**
 
@@ -33,9 +35,9 @@ changelog
 
 ## Quick Links
 
-- **Production:** https://3ie-evidence-assistant.vercel.app/
-- **API Health:** https://3iechat.up.railway.app/health
-- **GitHub:** https://github.com/lsempe77/3ie-evidence-assistant
+- **3ie's three connected apps:** https://3ie.app
+- **Status:** paused since 22 December 2026, while it is rebuilt
+- **GitHub:** https://github.com/Synthesis-and-Reviews-Office-3ie/3ie-evidence-assistant
 
 ## Features
 

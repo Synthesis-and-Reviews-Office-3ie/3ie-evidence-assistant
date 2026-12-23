@@ -1,5 +1,10 @@
 # Architecture
 
+```{note}
+The app has been paused since 22 December 2026, while it is rebuilt. This page describes the version that
+ran until then.
+```
+
 ## System Diagram
 
 ```

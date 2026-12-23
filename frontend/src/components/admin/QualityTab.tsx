@@ -249,7 +249,7 @@ export function QualityTab() {
           <FlaskConical className="h-4 w-4" />
           <AlertDescription>
             Use <strong>Langfuse</strong> for prompt engineering, A/B testing, and detailed trace analysis. 
-            All 3ie Evidence Assistant queries are automatically traced to Langfuse with full context.
+            All 3ie Ask queries are automatically traced to Langfuse with full context.
           </AlertDescription>
         </Alert>
 

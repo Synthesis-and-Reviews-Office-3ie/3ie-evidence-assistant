@@ -33,7 +33,7 @@ function Brand() {
         unoptimized
       />
       <span className="hidden font-heading text-body leading-none font-medium text-ink sm:inline">
-        Evidence Assistant
+        Ask
       </span>
     </Link>
   );

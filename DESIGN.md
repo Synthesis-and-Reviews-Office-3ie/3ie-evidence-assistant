@@ -34,7 +34,7 @@ spacing: { unit: 4px, scale: [4, 8, 12, 16, 24, 32, 48, 64] }
 radius:  { sm: 4px, md: 8px, lg: 12px, pill: 9999px }
 ---
 
-# 3ie Evidence Assistant: design system
+# 3ie Ask: design system
 
 Read this before any UI work. It wins over component-library defaults. When you add a component, add
 it here too. Tokens are implemented in `frontend/src/app/globals.css` (Tailwind v4 `@theme`), mapped
@@ -185,7 +185,7 @@ Height 36px (44px on touch), radius md, hairline border, focus ring 2px primary 
 Every input has a visible label. Errors appear under the field in semantic-danger with what to do.
 
 ### Navigation
-Top bar on every signed-in page: the 3ie marque and "Evidence Assistant" on the left, "Collections" and
+Top bar on every signed-in page: the 3ie marque and "Ask" on the left, "Collections" and
 the current collection, account menu on the right. Back links say where they go ("All
 collections"). Tabs inside a collection: Ask, Documents, Settings. Upload and processing live
 under Documents.

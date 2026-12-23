@@ -1,10 +1,10 @@
 # Overview
 
-3ie Evidence Assistant is a RAG-powered research workbench designed for academic literature analysis at 3ie (International Initiative for Impact Evaluation).
+3ie Ask (formerly the 3ie Evidence Assistant) is a RAG-powered research workbench designed for academic literature analysis at 3ie (International Initiative for Impact Evaluation).
 
-## What is 3ie Evidence Assistant?
+## What is 3ie Ask?
 
-The 3ie Evidence Assistant helps researchers:
+3ie Ask helps researchers:
 
 1. **Upload and process** academic papers (PDFs) with AI-powered parsing
 2. **Search** across their document corpus using hybrid semantic + keyword search  
@@ -14,14 +14,19 @@ The 3ie Evidence Assistant helps researchers:
 
 ## Core Components
 
+```{note}
+The app has been paused since 22 December 2026, while it is rebuilt. This section describes the version
+that ran until then.
+```
+
 ### Frontend (Next.js)
-- React-based UI deployed on Vercel
+- React-based UI, which ran on Vercel
 - Chat interface with evidence panel
 - Document management and upload
 - Project settings and admin panel
 
 ### Backend (FastAPI)
-- REST API deployed on Railway
+- REST API, which ran on Railway
 - Authentication via Supabase JWT
 - Chat endpoint with streaming responses
 - **Extraction API** - Quantitative evidence endpoints
