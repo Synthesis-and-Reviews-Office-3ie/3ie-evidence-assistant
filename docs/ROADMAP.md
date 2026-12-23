@@ -1,5 +1,9 @@
 # 3ie Evidence Assistant roadmap (formerly DevChat)
 
+> **History since 23 December 2026. Do not work from this file.** This prototype is paused, and
+> 3ie Ask will open on 3ie Loop's own question answering. Current plans are kept in 3ie's
+> internal roadmap.
+
 **Last Updated:** 13 November 2026
 
 > This document tracks **future features** and priorities.  

@@ -1,5 +1,9 @@
 # Plan: land the PDF reader, then act on the usage study
 
+> **History since 23 December 2026. Do not work from this file.** This prototype is paused, and
+> 3ie Ask will open on 3ie Loop's own question answering. Current plans are kept in 3ie's
+> internal roadmap.
+
 Scope: everything outstanding from the 11-12 November 2026 sessions. Two workstreams: the in-app PDF reader (built, fixes applied, not committed or pushed), and the chunk-use study's conclusions (analysis only, nothing wired in).
 
 How the app deploys, for reference:
